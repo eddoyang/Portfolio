@@ -38,8 +38,8 @@
     --moon2: #203a43;
     --moon3: #2c5364;
 
-    --font-display: "Short Stack", cursive;
-    --font-body: "Sniglet", system-ui;
+    --font-display: "Google Sans", cursive;
+    --font-body: "Google Sans", system-ui;
 
     --text-sm: 0.875rem;   /* subtitles/captions */
     --text-base: 1rem;     /* body text */
@@ -731,7 +731,7 @@ header nav a:first-child {
 
 .contact-group {
     width: 100%;
-    max-width: 500px;
+    max-width: 900px;
 }
 
 
