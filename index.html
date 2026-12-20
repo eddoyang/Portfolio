@@ -111,9 +111,10 @@
                     <h3 class="sub-head">A little about me</h3>
                     <p style="margin-bottom: 10px;">
                         Hello! My name is Eddie, and I'm a student at the University of British Columbia pursuing a BSc in Computer Science
-                        with an option in Artificial Intelligence. I'll be interning at ProCogia as an AI Intern during the winter semester.<br><br>
+                        with an option in Artificial Intelligence. I'll be interning at ProCogia as an Applied AI Intern during the winter semester.<br><br>
                         
-                        I'm passionate about deep learning, especially in generative AI and computer vision, and I aspire to become an AI research engineer.
+                        I'm passionate about deep learning, specifically in generative AI and computer vision. I aspire to do research in these areas and contribute 
+                        to the development of AI technologies that can positively impact society.
                         
                 
                         <br><br>
@@ -140,6 +141,7 @@
                         <h4>Frameworks</h4>
                         <ul class="skills-list">
                             <li>PyTorch</li>
+                            <li>LangGraph</li>
                             <li>FastAPI</li>
                             <li>Spring Boot</li>
                             <li>React</li>
@@ -156,7 +158,6 @@
                             <li>Docling</li>
                             <li>psycopg</li>
                             <li>Alembic</li>
-                            <li>Rasterio</li>
                             <li>pytest</li>
                             <li>JUnit</li>
                         </ul>
@@ -172,6 +173,8 @@
                         <h4>Tools &amp; APIs</h4>
                         <ul class="skills-list">
                             <li>Git</li>
+                            <li>CUDA</li>
+                            <li>Google Colab</li>
                             <li>Docker</li>
                             <li>Linux</li>
                             <li>Maven</li>
@@ -197,7 +200,42 @@
                 </div>
 
                 <div class="projects-grid">
-                    
+                    <article class="project-card">
+                        <div class="reveal">
+                            <img src="images/eddo.jpg" alt="Mini Eddo Logo">
+                            <h3>LaTeXify</h3>
+                            <p class="subtitle">Handwritten Math to LaTeX · 11/2026 – 12/2026</p>
+                            <p><a href="https://github.com/eddoyang/LaTeXify" target="_blank"
+                                    rel="noopener noreferrer">GitHub</a></p>
+                            <div class="desc">
+                                <p style="margin-bottom: 5px;">
+                                    A deep learning model that turns photos of handwritten math into LaTeX code. Built
+                                    and trained from scratch on 230k expressions from Google's MathWriting dataset.
+                                </p>
+                                <ul class="desc-list">
+                                    <li><strong>Two encoder designs:</strong> a DenseNet baseline and a hybrid DenseNet + Transformer encoder,
+                                        both with a Transformer decoder. The hybrid reached 54.3% exact-match accuracy and 96% token accuracy
+                                        on 7,644 unseen test expressions.</li>
+                                    <li><strong>End-to-end pipeline:</strong> a stroke-to-image renderer, LaTeX tokenizer, dataloaders with scale
+                                        augmentation, and a resumable training script that ran full-dataset training on a single consumer GPU.</li>
+                                    <li><strong>Ablation study:</strong> 13 single-change variants over multiple seeds. Removing dropout cut
+                                        validation loss by 27%, and extra Transformer depth didn't help at small data scales.</li>
+                                    <li><strong>Data over architecture:</strong> 57× more training data quadrupled accuracy (13% to 54%), far more
+                                        than any model change. Most remaining errors were look-alike characters, like x vs X.</li>
+                                </ul>
+                            </div>
+                            <section class="stack">
+                                <ul class="stack-list">
+                                    <li>Python</li>
+                                    <li>PyTorch</li>
+                                    <li>Transformers</li>
+                                    <li>CUDA</li>
+                                    <li>Google Colab</li>
+                                </ul>
+                            </section>
+                        </div>
+                    </article>
+
                     <article class="project-card">
                         <div class="reveal">
                             <img src="images/eddo.jpg" alt="Mini Eddo Logo">
@@ -465,8 +503,6 @@
 
                 <div class="contact-wrap">
                     <div class="contact-group reveal">
-                        <h3 class="sub-head">Email</h3>
-                        <p><a href="mailto:eddieyang2828@gmail.com">eddieyang2828@gmail.com</a></p>
                     </div>
 
                     <div class="contact-group reveal">
