@@ -186,13 +186,32 @@
         <!-- ============ Projects ============ -->
         <section class="section" id="projects">
             <div class="container">
-
+                
                 <div class="section-head reveal">
                     <h2 class="section-title">Projects</h2>
                     <span class="section-line" aria-hidden="true"></span>
                 </div>
-
                 <div class="projects-grid">
+                <article class="project-card">
+                    <div class="reveal">
+                        <img src="images/eddo.jpg" alt="Mini Eddo Logo">
+                        <h3>LaTeXify</h3>
+                        <p class="subtitle">Handwritten Math to LaTeX · 11/2026 – 12/2026</p>
+                        <p class="desc">A deep learning model, built and trained from scratch, that turns photos of handwritten math into LaTeX code.</p>
+                        <p class="desc card-result"><strong>96% token accuracy</strong> and 54.3% exact match on 7,644 unseen expressions.</p>
+                        <ul class="stack stack-list">
+                            <li>Python</li>
+                            <li>PyTorch</li>
+                            <li>Transformers</li>
+                            <li>CUDA</li>
+                        </ul>
+                        <div class="card-actions">
+                            <button type="button" class="details-btn" data-dialog="latexify-dialog" aria-haspopup="dialog" aria-label="Details about LaTeXify">Details</button>
+                            <a href="https://github.com/eddoyang/LaTeXify" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        </div>
+                    </div>
+                </article>
+                
                     <article class="project-card">
                         <div class="reveal">
                             <img src="images/CFPB_Agent.png" alt="CFPB Agent Thumbnail">
@@ -213,25 +232,6 @@
                         </div>
                     </article>
 
-                    <article class="project-card">
-                        <div class="reveal">
-                            <img src="images/eddo.jpg" alt="Mini Eddo Logo">
-                            <h3>LaTeXify</h3>
-                            <p class="subtitle">Handwritten Math to LaTeX · 11/2026 – 12/2026</p>
-                            <p class="desc">A deep learning model, built and trained from scratch, that turns photos of handwritten math into LaTeX code.</p>
-                            <p class="desc card-result"><strong>96% token accuracy</strong> and 54.3% exact match on 7,644 unseen expressions.</p>
-                            <ul class="stack stack-list">
-                                <li>Python</li>
-                                <li>PyTorch</li>
-                                <li>Transformers</li>
-                                <li>CUDA</li>
-                            </ul>
-                            <div class="card-actions">
-                                <button type="button" class="details-btn" data-dialog="latexify-dialog" aria-haspopup="dialog" aria-label="Details about LaTeXify">Details</button>
-                                <a href="https://github.com/eddoyang/LaTeXify" target="_blank" rel="noopener noreferrer">GitHub</a>
-                            </div>
-                        </div>
-                    </article>
 
                     <article class="project-card">
                         <div class="reveal">
@@ -395,7 +395,7 @@
                 <img src="images/cfpb-workflow.webp" alt="Flowchart of the complaint workflow: classify, retrieve regulations, retrieve similar cases, draft, verify and human review, with exits to abstain, clarify or escalate" width="1292" height="1460" loading="lazy">
                 <figcaption>The complaint-reply workflow. Anything unclear, out of scope or unverified leaves the pipeline early.</figcaption>
             </figure>
-            <h4>Takeaways</h4>
+            <h4>Key findings</h4>
             <ul class="desc-list">
                 <li>Every failed run was an incomplete answer or a hand-off to a person, never an invented rule.</li>
                 <li>In a side-by-side test, giving the model three times the context cost 40% more and scored the same on supported claims, so lean context stays the default. Richer context still helps on multi-part questions.</li>
@@ -437,7 +437,7 @@
             </ul>
             <h4>Test results</h4>
             <table class="results-table"><thead><tr><th scope="col">Model</th><th scope="col">Training images</th><th scope="col">Token accuracy</th><th scope="col">Exact match</th></tr></thead><tbody><tr><th scope="row">DenseNet</th><td>4k</td><td>84.3%</td><td>13.0%</td></tr><tr><th scope="row">Hybrid</th><td>4k</td><td>84.0%</td><td>12.8%</td></tr><tr><th scope="row">DenseNet</th><td>230k</td><td>95.9%</td><td>53.5%</td></tr><tr><th scope="row">Hybrid</th><td>230k</td><td>96.0%</td><td>54.3%</td></tr></tbody></table>
-            <h4>Takeaways</h4>
+            <h4>Key findings</h4>
             <ul class="desc-list">
                 <li>Data beat architecture: 57× more training data quadrupled exact match, while the hybrid encoder added less than a point.</li>
                 <li>Most remaining errors were look-alike characters, like x vs. X.</li>
@@ -508,7 +508,7 @@
                 <li><strong>Plain-English entry with Claude:</strong> a forced tool schema validates the output, and you confirm before anything is saved. If the API is unavailable, it falls back to raw input.</li>
                 <li><strong>Database design:</strong> a normalized MySQL schema makes the next task a direct indexed lookup, verified with query plans. Foreign keys prevent orphaned tasks, and transactions make reordering all-or-nothing.</li>
             </ul>
-            <h4>Takeaways</h4>
+            <h4>What I learned</h4>
             <ul class="desc-list">
                 <li>Momentum began as a JSON-file app with three in-memory indexes. Moving to MySQL replaced them with a primary key and two database indexes, and cut the service class from 264 lines to 79.</li>
                 <li>Moving the frontend from vanilla JavaScript to React meant the next task and the filtered list come from the same state, so they can't disagree.</li>
@@ -549,7 +549,7 @@
                 <li><strong>One database:</strong> a single PostgreSQL + pgvector schema holds documents, chunks and 1536-dim embeddings.</li>
                 <li><strong>Raw SQL retrieval:</strong> no framework or ORM, just psycopg 3 with an HNSW cosine index, a generated tsvector column and Alembic migrations.</li>
             </ul>
-            <h4>Takeaways</h4>
+            <h4>Key findings</h4>
             <ul class="desc-list">
                 <li>Tested on 33 questions, 23 answerable and 10 not. Every ranking miss came from a pair of nearly identical documents.</li>
                 <li>Next up: hybrid search and reranking, to tell those look-alikes apart.</li>
@@ -594,7 +594,7 @@
                 <img src="images/ml-training-curves.webp" alt="Line charts of training and validation loss and accuracy over 10 epochs, with probability summing ahead of weight averaging on validation" width="1484" height="595" loading="lazy">
                 <figcaption>Loss and accuracy over 10 epochs, averaged over 3 seeds.</figcaption>
             </figure>
-            <h4>Takeaways</h4>
+            <h4>Key findings</h4>
             <ul class="desc-list">
                 <li>Summing favors classes with many members. Before any training, it scored 100% on "dog", against 84% for averaging.</li>
                 <li>That same effect backfires with "others": 774 small probabilities add up and pull in images from the smaller classes.</li>
