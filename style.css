@@ -708,7 +708,8 @@ header nav a:first-child {
 }
 
 .project-card h3 {
-    margin-bottom: 0px;
+    margin-bottom: 0.25rem;
+    line-height: 1.2;
 }
 .project-card .subtitle {
     margin-bottom: 1rem;
@@ -774,6 +775,176 @@ header nav a:first-child {
 .desc-list li:last-child {
     margin-bottom: 0;
 }
+
+/* Short card: text at the top, tags and buttons lined up along the bottom of each row */
+.project-card > .reveal {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card .desc {
+    margin-bottom: 0.75rem;
+}
+
+.card-result strong {
+    color: var(--accent);
+}
+
+.project-card .stack-list {
+    margin-top: auto;
+    padding-top: 0.75rem;
+}
+
+.card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 22px;
+    margin-top: 16px;
+}
+
+.card-actions a {
+    padding-block: 10px;
+}
+
+.details-btn {
+    min-height: 44px;
+    padding: 0 1.5em;
+    border: none;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.details-btn:hover { background: var(--hover); }
+
+/* --------- Project popups (share the resume popup's look) --------- */
+.project-dialog {
+    margin: auto;
+    width: min(860px, 94vw);
+    max-height: 92vh;
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--ink);
+    overflow: auto;
+    overscroll-behavior: contain;
+    box-shadow:
+        0 0 40px 6px var(--orbit-outerglow1),
+        0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.project-dialog::backdrop {
+    background: rgba(15, 32, 39, 0.75);
+    backdrop-filter: blur(4px);
+}
+
+.project-dialog[open]           { animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+.project-dialog[open]::backdrop { animation: fadeInPage 0.3s ease; }
+
+.project-dialog .resume-bar h3 {
+    margin: 0;
+    line-height: 1.2;
+    color: var(--moonglow);
+}
+
+.project-dialog .resume-close {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.project-dialog .resume-close:focus-visible {
+    outline-color: var(--moonglow);
+    outline-offset: -4px;
+}
+
+.project-body {
+    padding: 24px clamp(18px, 5vw, 44px) 36px;
+    font-size: var(--text-base);
+}
+
+.project-body h4 {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    line-height: 1.3;
+    color: var(--moon2);
+    margin: 28px 0 8px;
+}
+
+.project-body .desc-list li { margin-bottom: 8px; }
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 24px;
+}
+
+.project-links a { padding-block: 10px; }
+
+.project-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 12px;
+    padding-block: 18px;
+    list-style: none;
+    border-block: 1px solid var(--line);
+    text-align: center;
+    line-height: 1.35;
+    color: var(--muted);
+    font-size: 1rem;
+}
+
+.project-stats strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    line-height: 1.2;
+    color: var(--accent);
+}
+
+.project-body figure { margin: 28px 0 0; }
+
+.project-body figure img {
+    width: auto;
+    height: auto;
+    max-height: 520px;
+    margin-inline: auto;
+}
+
+.project-body figcaption {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 1rem;
+    color: var(--muted);
+}
+
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+}
+
+.results-table th,
+.results-table td {
+    padding: 8px;
+    text-align: right;
+    border-bottom: 1px solid var(--line);
+}
+
+.results-table th:first-child { text-align: left; }
+
+.project-body .stack-list { justify-content: flex-start; }
 
 /* --------- Contact --------- */
 .contact-wrap {
@@ -1038,7 +1209,7 @@ footer{
     /* Project cards: full-width text, smaller logos, tighter spacing */
     .projects-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 56px;
+        gap: 56px 20px;
     }
 
     .projects-grid .project-card:nth-child(n) .reveal { --d: 0s; }
@@ -1088,7 +1259,30 @@ footer{
         margin-top: 60px;
     }
 
-    /* Resume popup uses the whole screen */
+    .project-card .stack-list { display: none; }   /* the full list is in the popup */
+
+    .project-card h3 { font-size: 1.35rem; }
+
+    .details-btn { font-size: 1rem; }
+
+    .card-actions a { font-size: 1rem; }
+
+    .project-body { font-size: 1rem; }
+
+    .project-stats {
+        gap: 10px;
+        font-size: 0.875rem;
+    }
+
+    .project-stats strong { font-size: 1.5rem; }
+
+    .results-table { font-size: 0.875rem; }
+
+    .results-table th,
+    .results-table td { padding: 8px 4px; }
+
+    /* Popups use the whole screen */
+    .project-dialog,
     .resume-dialog {
         width: 100vw;
         max-width: 100vw;

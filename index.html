@@ -195,73 +195,83 @@
                 <div class="projects-grid">
                     <article class="project-card">
                         <div class="reveal">
-                            <img src="images/eddo.jpg" alt="Mini Eddo Logo">
-                            <h3>LaTeXify</h3>
-                            <p class="subtitle">Handwritten Math to LaTeX · 11/2026 – 12/2026</p>
-                            <p><a href="https://github.com/eddoyang/LaTeXify" target="_blank"
-                                    rel="noopener noreferrer">GitHub</a></p>
-                            <div class="desc">
-                                <p style="margin-bottom: 5px;">
-                                    A deep learning model that turns photos of handwritten math into LaTeX code. Built
-                                    and trained from scratch on 230k expressions from Google's MathWriting dataset.
-                                </p>
-                                <ul class="desc-list">
-                                    <li><strong>Two encoder designs:</strong> a DenseNet baseline and a hybrid DenseNet + Transformer encoder,
-                                        both with a Transformer decoder. The hybrid reached 54.3% exact-match accuracy and 96% token accuracy
-                                        on 7,644 unseen test expressions.</li>
-                                    <li><strong>End-to-end pipeline:</strong> a stroke-to-image renderer, LaTeX tokenizer, dataloaders with scale
-                                        augmentation, and a resumable training script that ran full-dataset training on a single consumer GPU.</li>
-                                    <li><strong>Ablation study:</strong> 13 single-change variants over multiple seeds. Removing dropout cut
-                                        validation loss by 27%, and extra Transformer depth didn't help at small data scales.</li>
-                                    <li><strong>Data over architecture:</strong> 57× more training data quadrupled accuracy (13% to 54%), far more
-                                        than any model change. Most remaining errors were look-alike characters, like x vs X.</li>
-                                </ul>
+                            <img src="images/CFPB_Agent.png" alt="CFPB Agent Thumbnail">
+                            <h3>CFPB Complaint Triage</h3>
+                            <p class="subtitle">Multi-Agent RAG System · 10/2026 – 11/2026</p>
+                            <p class="desc">A multi-agent system that drafts cited, compliance-safe replies to consumer finance complaints.</p>
+                            <p class="desc card-result"><strong>61% → 93% pass rate</strong> on test cases, with zero invented rules across 153 scored runs.</p>
+                            <ul class="stack stack-list">
+                                <li>Python</li>
+                                <li>LangGraph</li>
+                                <li>Claude API</li>
+                                <li>pgvector</li>
+                            </ul>
+                            <div class="card-actions">
+                                <button type="button" class="details-btn" data-dialog="cfpb-dialog" aria-haspopup="dialog" aria-label="Details about CFPB Complaint Triage">Details</button>
+                                <a href="https://github.com/eddoyang/cfpb-agent" target="_blank" rel="noopener noreferrer">GitHub</a>
                             </div>
-                            <section class="stack">
-                                <ul class="stack-list">
-                                    <li>Python</li>
-                                    <li>PyTorch</li>
-                                    <li>Transformers</li>
-                                    <li>CUDA</li>
-                                    <li>Google Colab</li>
-                                </ul>
-                            </section>
                         </div>
                     </article>
 
                     <article class="project-card">
                         <div class="reveal">
-                            <img src="images/CFPB_Agent.png" alt="CFPB Agent Thumbnail">
-                            <h3>CFPB Complaint Triage</h3>
-                            <p class="subtitle">Multi-Agent RAG System · 10/2026 – 11/2026</p>
-                            <p><a href="https://github.com/eddoyang/cfpb-agent" target="_blank"
-                                    rel="noopener noreferrer">GitHub</a></p>
-                            <div class="desc">
-                                <p style="margin-bottom: 5px;">
-                                    A multi-agent system that drafts cited, compliance-safe replies to consumer finance complaints. It searches 
-                                    5,163 real CFPB complaints and 413 sections of federal Regulations E, F and Z.
-                                </p>
-                                <ul class="desc-list">
-                                    <li><strong>Two LangGraph workflows:</strong> a complaint-reply pipeline that waits for human approval, and a 
-                                        supervisor-routed analyst agent. Eight stopping conditions, enforced in code rather than the prompt, keep every run bounded.</li>
-                                    <li><strong>Layered hallucination controls:</strong> a retrieval score floor, per-claim citations, code checks, an LLM fact-checker and 
-                                        human approval. Zero invented rules across 153 scored runs: every failure was an incomplete answer or a hand-off to a person.</li>
-                                    <li><strong>Measured improvement:</strong> raised the pass rate from 61% to 93% on 28 test cases (3 runs each), then scored 90% on 23 new 
-                                        cases it was never tuned on.</li>
-                                    <li><strong>Cost-aware design:</strong> about $0.05 per request, by routing classification and planning to a small model with 20× 
-                                        cheaper input. Three times the context cost 40% more with no accuracy gain, so lean context stays the default.</li>
-                                </ul>
+                            <img src="images/eddo.jpg" alt="Mini Eddo Logo">
+                            <h3>LaTeXify</h3>
+                            <p class="subtitle">Handwritten Math to LaTeX · 11/2026 – 12/2026</p>
+                            <p class="desc">A deep learning model, built and trained from scratch, that turns photos of handwritten math into LaTeX code.</p>
+                            <p class="desc card-result"><strong>96% token accuracy</strong> and 54.3% exact match on 7,644 unseen expressions.</p>
+                            <ul class="stack stack-list">
+                                <li>Python</li>
+                                <li>PyTorch</li>
+                                <li>Transformers</li>
+                                <li>CUDA</li>
+                            </ul>
+                            <div class="card-actions">
+                                <button type="button" class="details-btn" data-dialog="latexify-dialog" aria-haspopup="dialog" aria-label="Details about LaTeXify">Details</button>
+                                <a href="https://github.com/eddoyang/LaTeXify" target="_blank" rel="noopener noreferrer">GitHub</a>
                             </div>
-                            <section class="stack">
-                                <ul class="stack-list">
-                                    <li>Python</li>
-                                    <li>LangGraph</li>
-                                    <li>Claude API</li>
-                                    <li>pgvector</li>
-                                    <li>PostgreSQL</li>
-                                    <li>streamlit</li>
-                                </ul>
-                            </section>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="reveal">
+                            <img src="images/ReLeaf.png" alt="ReLeaf Logo">
+                            <h3>ReLeaf</h3>
+                            <p class="subtitle">3D Urban-Heat Planner · 02/2026</p>
+                            <p class="desc">A 3D map of Vancouver's surface temperatures that shows how much trees and cool roofs would cool the city.</p>
+                            <p class="desc card-result"><strong>Substream winner</strong> and <strong>Best Use of Gemini API</strong> at Hack the Coast.</p>
+                            <ul class="stack stack-list">
+                                <li>Python</li>
+                                <li>FastAPI</li>
+                                <li>React</li>
+                                <li>Gemini API</li>
+                            </ul>
+                            <div class="card-actions">
+                                <button type="button" class="details-btn" data-dialog="releaf-dialog" aria-haspopup="dialog" aria-label="Details about ReLeaf">Details</button>
+                                <a href="https://releaf-city.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                                <a href="https://github.com/anthonyl8/ReLeaf" target="_blank" rel="noopener noreferrer">GitHub</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="reveal">
+                            <img src="images/Momentum.png" alt="Momentum Logo">
+                            <h3>Momentum</h3>
+                            <p class="subtitle">Full-Stack Task Planner · 04/2026 – 09/2026</p>
+                            <p class="desc">A task planner that keeps your next deadline front and center.</p>
+                            <p class="desc card-result"><strong>Type a task in plain English</strong> and Claude fills in the title, category and deadline.</p>
+                            <ul class="stack stack-list">
+                                <li>Java</li>
+                                <li>Spring Boot</li>
+                                <li>React</li>
+                                <li>MySQL</li>
+                            </ul>
+                            <div class="card-actions">
+                                <button type="button" class="details-btn" data-dialog="momentum-dialog" aria-haspopup="dialog" aria-label="Details about Momentum">Details</button>
+                                <a href="https://momentum-production-dc31.up.railway.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                                <a href="https://github.com/eddoyang/Momentum" target="_blank" rel="noopener noreferrer">GitHub</a>
+                            </div>
                         </div>
                     </article>
 
@@ -270,36 +280,18 @@
                             <img src="images/eddo.jpg" alt="Mini Eddo Logo">
                             <h3>Zoned</h3>
                             <p class="subtitle">Citation-Grounded Document Q&amp;A · 07/2026 – Present</p>
-                            <p><a href="https://github.com/eddoyang/zoned-chatbot" target="_blank"
-                                    rel="noopener noreferrer">GitHub</a></p>
-                            <div class="desc">
-                                <p style="margin-bottom: 5px;">
-                                    A RAG pipeline that answers questions only from its source documents. Every answer cites the
-                                    document and page, and it explicitly refuses when the corpus doesn't contain the answer.
-                                </p>
-                                <ul class="desc-list">
-                                    <li><strong>Pipeline:</strong> ingests PDFs with Docling, embeds via the OpenAI API, and generates
-                                        answers with Claude.</li>
-                                    <li><strong>Evaluation on 33 questions:</strong> 23/23 document-level recall, 19/23 top-1 attribution,
-                                        10/10 correct refusals and zero fabricated answers. Every ranking failure traced back to nearly
-                                        identical document pairs.</li>
-                                    <li><strong>Single-database design:</strong> one PostgreSQL + pgvector schema for documents, chunks and
-                                        1536-dim embeddings. Retrieval is raw SQL over psycopg 3, with an HNSW cosine index, a generated
-                                        tsvector column and Alembic migrations.</li>
-                                </ul>
+                            <p class="desc">A RAG pipeline that answers only from its source documents, and cites the document and page every time.</p>
+                            <p class="desc card-result"><strong>10/10 correct refusals</strong> when the answer isn't in the documents.</p>
+                            <ul class="stack stack-list">
+                                <li>Python</li>
+                                <li>PostgreSQL</li>
+                                <li>pgvector</li>
+                                <li>Claude API</li>
+                            </ul>
+                            <div class="card-actions">
+                                <button type="button" class="details-btn" data-dialog="zoned-dialog" aria-haspopup="dialog" aria-label="Details about Zoned">Details</button>
+                                <a href="https://github.com/eddoyang/zoned-chatbot" target="_blank" rel="noopener noreferrer">GitHub</a>
                             </div>
-
-                            <section class="stack">
-                                <ul class="stack-list">
-                                    <li>Python</li>
-                                    <li>PostgreSQL</li>
-                                    <li>pgvector</li>
-                                    <li>Docling</li>
-                                    <li>OpenAI API</li>
-                                    <li>Claude API</li>
-                                    <li>Docker</li>
-                                </ul>
-                            </section>
                         </div>
                     </article>
 
@@ -308,116 +300,17 @@
                             <img src="images/eddo.jpg" alt="Mini Eddo Logo">
                             <h3>ML Experiments</h3>
                             <p class="subtitle">Self-Directed Deep Learning Research · 10/2026 – Present</p>
-                            <p><a href="https://github.com/eddoyang/ml_experiments" target="_blank"
-                                    rel="noopener noreferrer">GitHub</a></p>
-                            <div class="desc">
-                                <p style="margin-bottom: 5px;">
-                                    A course assignment extended into a small research question: what's the best way to adapt an
-                                    ImageNet-pretrained ResNet-18 to 10 PASCAL superclasses?
-                                </p>
-                                <ul class="desc-list">
-                                    <li><strong>Compared two methods:</strong> averaging subclass head weights vs. summing subclass
-                                        softmax probabilities.</li>
-                                    <li><strong>Result:</strong> probability summing won both zero-shot (95.6% vs. 92.4%) and after
-                                        head-only fine-tuning (96.9% vs. 95.3%), consistently across all 3 seeds.</li>
-                                    <li><strong>A twist:</strong> adding an "others" class for the 774 unmapped ImageNet classes reversed
-                                        the result (88.9% vs. 95.3%).</li>
-                                </ul>
+                            <p class="desc">A course assignment turned research question: what's the best way to adapt a pretrained ResNet-18 to 10 broader classes?</p>
+                            <p class="desc card-result"><strong>96.9% vs. 95.3%:</strong> summing probabilities beat averaging weights across all 3 seeds.</p>
+                            <ul class="stack stack-list">
+                                <li>Python</li>
+                                <li>PyTorch</li>
+                                <li>torchvision</li>
+                            </ul>
+                            <div class="card-actions">
+                                <button type="button" class="details-btn" data-dialog="ml-experiments-dialog" aria-haspopup="dialog" aria-label="Details about ML Experiments">Details</button>
+                                <a href="https://github.com/eddoyang/ml_experiments" target="_blank" rel="noopener noreferrer">GitHub</a>
                             </div>
-
-                            <section class="stack">
-                                <ul class="stack-list">
-                                    <li>Python</li>
-                                    <li>PyTorch</li>
-                                    <li>torchvision</li>
-                                </ul>
-                            </section>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="reveal">
-                            <img src="images/Momentum.png" alt="Momentum Logo">
-
-                            <h3>Momentum</h3>
-                            <p class="subtitle">Task Planner with Natural-Language Parsing · 04/2026 – 09/2026</p>
-                            <p><a href="https://momentum-production-dc31.up.railway.app/" target="_blank"
-                                    rel="noopener noreferrer">Live Demo</a></p>
-                            <p><a href="https://github.com/eddoyang/Momentum" target="_blank"
-                                    rel="noopener noreferrer">GitHub</a></p>
-
-                            <div class="desc">
-                                <p style="margin-bottom: 5px;">
-                                    A full-stack task planner where you create, edit, categorize and track tasks by deadline,
-                                    deployed live on Railway behind a Docker build.
-                                </p>
-                                <ul class="desc-list">
-                                    <li><strong>Full-stack build:</strong> Spring Boot REST backend with a React frontend.</li>
-                                    <li><strong>Natural-language task entry with Claude:</strong> a forced tool schema for validated output
-                                        and a confirmation step before any database write. If the API is unavailable, it falls back to
-                                        raw input.</li>
-                                    <li><strong>Database design:</strong> a normalized MySQL schema makes the next task a direct indexed
-                                        lookup (verified with query plans). Foreign keys prevent orphaned tasks, and transactions make
-                                        reordering all-or-nothing.</li>
-                                </ul>
-                            </div>
-
-                            <section class="stack">
-                                <ul class="stack-list">
-                                    <li>Java</li>
-                                    <li>Spring Boot</li>
-                                    <li>React</li>
-                                    <li>MySQL</li>
-                                    <li>Claude API</li>
-                                    <li>Docker</li>
-                                    <li>Railway</li>
-                                </ul>
-                            </section>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="reveal">
-
-                            <img src="images/ReLeaf.png" alt="ReLeaf Logo">
-                            <h3>ReLeaf</h3>
-                            <p class="subtitle">Hack the Coast · Substream winner &amp; Best Use of Gemini API · 02/2026</p>
-                            <p>
-                                <a style="margin-right: 25px" href="https://releaf-city.vercel.app/" target="_blank"
-                                    rel="noopener noreferrer">Live Demo</a>
-                                <a href="https://releaf-backend.onrender.com/docs" target="_blank"
-                                    rel="noopener noreferrer">Backend API</a>
-                            </p>
-                            <p><a href="https://youtu.be/P60QWDik0zc" target="_blank" rel="noopener noreferrer">Demo
-                                    Video</a></p>
-                            <p><a href="https://github.com/anthonyl8/ReLeaf" target="_blank" rel="noopener noreferrer">
-                                    GitHub </a></p>
-
-                            <div class="desc">
-                                <p style="margin-bottom: 5px;">
-                                    A 3D urban-heat planner that maps Vancouver surface temperatures. It projects the cooling,
-                                    CO<sub>2</sub> offset and ROI of placing trees, cool roofs and bio-swales.
-                                </p>
-                                <ul class="desc-list">
-                                    <li><strong>Geospatial backend:</strong> FastAPI + Rasterio for per-pixel temperature lookups and
-                                        hotspot ranking, validating placements against OpenStreetMap data.</li>
-                                    <li><strong>Gemini integration:</strong> renders proposed interventions into real Street View images
-                                        (cached in Supabase) and drafts FEMA grant narratives from the simulation results.</li>
-                                </ul>
-                            </div>
-                            <section class="stack">
-                                <ul class="stack-list">
-                                    <li>Python</li>
-                                    <li>FastAPI</li>
-                                    <li>NumPy</li>
-                                    <li>Rasterio</li>
-                                    <li>React</li>
-                                    <li>Deck.gl</li>
-                                    <li>Supabase</li>
-                                    <li>Gemini API</li>
-                                    <li>Google Map Tiles API</li>
-                                </ul>
-                            </section>
                         </div>
                     </article>
 
@@ -472,6 +365,249 @@
             <button type="button" class="resume-close" aria-label="Close">&times;</button>
         </div>
         <img src="images/resume.png" alt="Eddie Yang's resume" width="1700" height="2200" loading="lazy">    </dialog>
+
+    <!-- Project popups: each opens from the "Details" button with the matching data-dialog -->
+    <dialog class="project-dialog" id="cfpb-dialog" aria-labelledby="cfpb-title">
+        <div class="resume-bar">
+            <h3 id="cfpb-title">CFPB Complaint Triage</h3>
+            <button type="button" class="resume-close" aria-label="Close">&times;</button>
+        </div>
+        <div class="project-body">
+            <p class="subtitle">Multi-Agent RAG System · 10/2026 – 11/2026</p>
+            <p class="project-links">
+                <a href="https://github.com/eddoyang/cfpb-agent" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </p>
+            <ul class="project-stats">
+                <li><strong>93%</strong> pass rate, up from 61%</li>
+                <li><strong>90%</strong> on 23 new cases it was never tuned on</li>
+                <li><strong>$0.05</strong> average cost per request</li>
+            </ul>
+            <h4>Overview</h4>
+            <p>Bank complaint teams have to answer customers quickly without misstating the rules. This system sorts each complaint, finds the rules that apply, drafts a reply with a citation for every claim, and waits for a person to approve it. It searches 5,163 real CFPB complaints and 413 sections of federal Regulations E, F and Z.</p>
+            <h4>How it works</h4>
+            <ul class="desc-list">
+                <li><strong>Two LangGraph workflows:</strong> a fixed complaint-reply pipeline with human approval, and a supervisor-routed agent that answers analysts' questions.</li>
+                <li><strong>Layered hallucination controls:</strong> a retrieval score floor, per-claim citations, code checks, an LLM fact-checker and human approval.</li>
+                <li><strong>Bounded runs:</strong> eight stopping conditions, enforced in code rather than the prompt.</li>
+                <li><strong>Two model tiers:</strong> classification and planning go to a small model with 20× cheaper input, and drafting and checking go to a stronger one.</li>
+            </ul>
+            <figure>
+                <img src="images/cfpb-workflow.webp" alt="Flowchart of the complaint workflow: classify, retrieve regulations, retrieve similar cases, draft, verify and human review, with exits to abstain, clarify or escalate" width="1292" height="1460" loading="lazy">
+                <figcaption>The complaint-reply workflow. Anything unclear, out of scope or unverified leaves the pipeline early.</figcaption>
+            </figure>
+            <h4>Takeaways</h4>
+            <ul class="desc-list">
+                <li>Every failed run was an incomplete answer or a hand-off to a person, never an invented rule.</li>
+                <li>In a side-by-side test, giving the model three times the context cost 40% more and scored the same on supported claims, so lean context stays the default. Richer context still helps on multi-part questions.</li>
+            </ul>
+            <h4>Built with</h4>
+            <ul class="stack stack-list">
+                <li>Python</li>
+                <li>LangGraph</li>
+                <li>Claude API</li>
+                <li>pgvector</li>
+                <li>PostgreSQL</li>
+                <li>Streamlit</li>
+            </ul>
+        </div>
+    </dialog>
+
+    <dialog class="project-dialog" id="latexify-dialog" aria-labelledby="latexify-title">
+        <div class="resume-bar">
+            <h3 id="latexify-title">LaTeXify</h3>
+            <button type="button" class="resume-close" aria-label="Close">&times;</button>
+        </div>
+        <div class="project-body">
+            <p class="subtitle">Handwritten Math to LaTeX · 11/2026 – 12/2026</p>
+            <p class="project-links">
+                <a href="https://github.com/eddoyang/LaTeXify" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </p>
+            <ul class="project-stats">
+                <li><strong>54.3%</strong> exact match on the test set</li>
+                <li><strong>96%</strong> token accuracy</li>
+                <li><strong>230k</strong> training expressions</li>
+            </ul>
+            <h4>Overview</h4>
+            <p>LaTeXify reads an image of a handwritten expression and writes the LaTeX for it one token at a time. It's trained on Google's MathWriting dataset, and compares two encoders to see whether adding self-attention helps.</p>
+            <h4>How it works</h4>
+            <ul class="desc-list">
+                <li><strong>Two encoder designs:</strong> a DenseNet baseline and a hybrid DenseNet + Transformer encoder, both with the same Transformer decoder.</li>
+                <li><strong>End-to-end pipeline:</strong> a stroke-to-image renderer, LaTeX tokenizer, dataloaders with scale augmentation, and a resumable training script that ran full-dataset training on a single consumer GPU.</li>
+                <li><strong>Ablation study:</strong> 13 single-change variants over multiple seeds. Removing dropout cut validation loss by 27%, and extra Transformer depth didn't help at small data scales.</li>
+            </ul>
+            <h4>Test results</h4>
+            <table class="results-table"><thead><tr><th scope="col">Model</th><th scope="col">Training images</th><th scope="col">Token accuracy</th><th scope="col">Exact match</th></tr></thead><tbody><tr><th scope="row">DenseNet</th><td>4k</td><td>84.3%</td><td>13.0%</td></tr><tr><th scope="row">Hybrid</th><td>4k</td><td>84.0%</td><td>12.8%</td></tr><tr><th scope="row">DenseNet</th><td>230k</td><td>95.9%</td><td>53.5%</td></tr><tr><th scope="row">Hybrid</th><td>230k</td><td>96.0%</td><td>54.3%</td></tr></tbody></table>
+            <h4>Takeaways</h4>
+            <ul class="desc-list">
+                <li>Data beat architecture: 57× more training data quadrupled exact match, while the hybrid encoder added less than a point.</li>
+                <li>Most remaining errors were look-alike characters, like x vs. X.</li>
+            </ul>
+            <h4>Built with</h4>
+            <ul class="stack stack-list">
+                <li>Python</li>
+                <li>PyTorch</li>
+                <li>Transformers</li>
+                <li>CUDA</li>
+                <li>Google Colab</li>
+            </ul>
+        </div>
+    </dialog>
+
+    <dialog class="project-dialog" id="releaf-dialog" aria-labelledby="releaf-title">
+        <div class="resume-bar">
+            <h3 id="releaf-title">ReLeaf</h3>
+            <button type="button" class="resume-close" aria-label="Close">&times;</button>
+        </div>
+        <div class="project-body">
+            <p class="subtitle">3D Urban-Heat Planner · 02/2026</p>
+            <p class="project-links">
+                <a href="https://releaf-city.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                <a href="https://github.com/anthonyl8/ReLeaf" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://youtu.be/P60QWDik0zc" target="_blank" rel="noopener noreferrer">Demo Video</a>
+                <a href="https://releaf-backend.onrender.com/docs" target="_blank" rel="noopener noreferrer">Backend API</a>
+            </p>
+            <h4>Overview</h4>
+            <p>ReLeaf helps city planners find heat islands and test ways to cool them. Pick a hotspot, place trees, cool roofs or bio-swales, and it projects the cooling, CO<sub>2</sub> offset and return on investment.</p>
+            <h4>How it works</h4>
+            <ul class="desc-list">
+                <li><strong>Geospatial backend:</strong> FastAPI + Rasterio handle per-pixel temperature lookups and hotspot ranking, and check placements against OpenStreetMap data.</li>
+                <li><strong>Street-level previews:</strong> Gemini renders each proposed change into real Street View images, cached in Supabase.</li>
+                <li><strong>Grant writing:</strong> Gemini drafts FEMA grant narratives from the simulation results.</li>
+            </ul>
+            <h4>Built with</h4>
+            <ul class="stack stack-list">
+                <li>Python</li>
+                <li>FastAPI</li>
+                <li>React</li>
+                <li>Gemini API</li>
+                <li>NumPy</li>
+                <li>Rasterio</li>
+                <li>Deck.gl</li>
+                <li>Supabase</li>
+                <li>Google Map Tiles API</li>
+            </ul>
+        </div>
+    </dialog>
+
+    <dialog class="project-dialog" id="momentum-dialog" aria-labelledby="momentum-title">
+        <div class="resume-bar">
+            <h3 id="momentum-title">Momentum</h3>
+            <button type="button" class="resume-close" aria-label="Close">&times;</button>
+        </div>
+        <div class="project-body">
+            <p class="subtitle">Full-Stack Task Planner · 04/2026 – 09/2026</p>
+            <p class="project-links">
+                <a href="https://momentum-production-dc31.up.railway.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                <a href="https://github.com/eddoyang/Momentum" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </p>
+            <h4>Overview</h4>
+            <p>Typing out homework lists and wrestling with spreadsheets felt impractical, so I built a simpler way to track deadlines. Momentum lets you create, edit, categorize and track tasks, and always pins the most urgent one. It's deployed live on Railway behind a Docker build.</p>
+            <h4>How it works</h4>
+            <ul class="desc-list">
+                <li><strong>Full-stack build:</strong> a Spring Boot REST backend with a React frontend.</li>
+                <li><strong>Plain-English entry with Claude:</strong> a forced tool schema validates the output, and you confirm before anything is saved. If the API is unavailable, it falls back to raw input.</li>
+                <li><strong>Database design:</strong> a normalized MySQL schema makes the next task a direct indexed lookup, verified with query plans. Foreign keys prevent orphaned tasks, and transactions make reordering all-or-nothing.</li>
+            </ul>
+            <h4>Takeaways</h4>
+            <ul class="desc-list">
+                <li>Momentum began as a JSON-file app with three in-memory indexes. Moving to MySQL replaced them with a primary key and two database indexes, and cut the service class from 264 lines to 79.</li>
+                <li>Moving the frontend from vanilla JavaScript to React meant the next task and the filtered list come from the same state, so they can't disagree.</li>
+            </ul>
+            <h4>Built with</h4>
+            <ul class="stack stack-list">
+                <li>Java</li>
+                <li>Spring Boot</li>
+                <li>React</li>
+                <li>MySQL</li>
+                <li>Claude API</li>
+                <li>Docker</li>
+                <li>Railway</li>
+            </ul>
+        </div>
+    </dialog>
+
+    <dialog class="project-dialog" id="zoned-dialog" aria-labelledby="zoned-title">
+        <div class="resume-bar">
+            <h3 id="zoned-title">Zoned</h3>
+            <button type="button" class="resume-close" aria-label="Close">&times;</button>
+        </div>
+        <div class="project-body">
+            <p class="subtitle">Citation-Grounded Document Q&amp;A · 07/2026 – Present</p>
+            <p class="project-links">
+                <a href="https://github.com/eddoyang/zoned-chatbot" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </p>
+            <ul class="project-stats">
+                <li><strong>10/10</strong> correct refusals</li>
+                <li><strong>23/23</strong> found the right document</li>
+                <li><strong>19/23</strong> ranked it first</li>
+            </ul>
+            <h4>Overview</h4>
+            <p>Language models tend to guess rather than say "I don't know." Zoned is built to do the opposite: it answers from the documents it's given, and explicitly refuses when they don't contain the answer.</p>
+            <h4>How it works</h4>
+            <ul class="desc-list">
+                <li><strong>Pipeline:</strong> ingests PDFs with Docling, embeds them via the OpenAI API, and generates answers with Claude.</li>
+                <li><strong>One database:</strong> a single PostgreSQL + pgvector schema holds documents, chunks and 1536-dim embeddings.</li>
+                <li><strong>Raw SQL retrieval:</strong> no framework or ORM, just psycopg 3 with an HNSW cosine index, a generated tsvector column and Alembic migrations.</li>
+            </ul>
+            <h4>Takeaways</h4>
+            <ul class="desc-list">
+                <li>Tested on 33 questions, 23 answerable and 10 not. Every ranking miss came from a pair of nearly identical documents.</li>
+                <li>Next up: hybrid search and reranking, to tell those look-alikes apart.</li>
+            </ul>
+            <h4>Built with</h4>
+            <ul class="stack stack-list">
+                <li>Python</li>
+                <li>PostgreSQL</li>
+                <li>pgvector</li>
+                <li>Claude API</li>
+                <li>Docling</li>
+                <li>OpenAI API</li>
+                <li>Docker</li>
+            </ul>
+        </div>
+    </dialog>
+
+    <dialog class="project-dialog" id="ml-experiments-dialog" aria-labelledby="ml-experiments-title">
+        <div class="resume-bar">
+            <h3 id="ml-experiments-title">ML Experiments</h3>
+            <button type="button" class="resume-close" aria-label="Close">&times;</button>
+        </div>
+        <div class="project-body">
+            <p class="subtitle">Self-Directed Deep Learning Research · 10/2026 – Present</p>
+            <p class="project-links">
+                <a href="https://github.com/eddoyang/ml_experiments" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </p>
+            <ul class="project-stats">
+                <li><strong>96.9%</strong> probability summing, fine-tuned</li>
+                <li><strong>95.3%</strong> weight averaging, fine-tuned</li>
+                <li><strong>3</strong> random seeds, same winner</li>
+            </ul>
+            <h4>Overview</h4>
+            <p>ImageNet has 1,000 narrow classes, but this task needs 10 broad PASCAL ones, like "dog" instead of 118 breeds. I compared two ways to combine the narrow classes: averaging their weights in the model's final layer, or summing their predicted probabilities.</p>
+            <h4>Results</h4>
+            <ul class="desc-list">
+                <li><strong>Before training:</strong> probability summing won, 95.6% vs. 92.4%.</li>
+                <li><strong>After fine-tuning the final layer:</strong> it still won, 96.9% vs. 95.3%.</li>
+                <li><strong>The twist:</strong> adding an "others" class for the 774 unmapped ImageNet classes reversed the result, 88.9% vs. 95.3%.</li>
+            </ul>
+            <figure>
+                <img src="images/ml-training-curves.webp" alt="Line charts of training and validation loss and accuracy over 10 epochs, with probability summing ahead of weight averaging on validation" width="1484" height="595" loading="lazy">
+                <figcaption>Loss and accuracy over 10 epochs, averaged over 3 seeds.</figcaption>
+            </figure>
+            <h4>Takeaways</h4>
+            <ul class="desc-list">
+                <li>Summing favors classes with many members. Before any training, it scored 100% on "dog", against 84% for averaging.</li>
+                <li>That same effect backfires with "others": 774 small probabilities add up and pull in images from the smaller classes.</li>
+            </ul>
+            <h4>Built with</h4>
+            <ul class="stack stack-list">
+                <li>Python</li>
+                <li>PyTorch</li>
+                <li>torchvision</li>
+            </ul>
+        </div>
+    </dialog>
+
     <footer>
         <p>&copy; Copyright 2026 Eddie Yang</p>
     </footer>

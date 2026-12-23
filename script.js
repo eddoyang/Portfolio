@@ -82,6 +82,24 @@ if (resumeDialog) {
     });
 }
 
+/* --------- Project popups --------- */
+document.querySelectorAll("[data-dialog]").forEach((button) => {
+    const dialog = document.getElementById(button.dataset.dialog);
+    if (!dialog) return;
+
+    button.addEventListener("click", () => {
+        dialog.showModal();
+        dialog.scrollTop = 0;    // always open at the top, even if it was scrolled last time
+    });
+
+    dialog.querySelector(".resume-close").addEventListener("click", () => dialog.close());
+
+    // clicking the dark backdrop closes it; Esc closes it natively
+    dialog.addEventListener("click", (e) => {
+        if (e.target === dialog) dialog.close();
+    });
+});
+
 /* --------- Dotted moon with phases --------- */
 const moon = document.querySelector(".moon");
 const moonCanvas = document.querySelector(".moon-dots");
