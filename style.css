@@ -42,8 +42,9 @@
     --font-body: "Google Sans", system-ui;
 
     --text-sm: 0.875rem;   /* subtitles/captions */
-    --text-base: 1rem;     /* body text */
-    --text-lg: 1.25rem;    /* lead paragraph, subheadings */
+    --text-base: 1.15rem;     /* body text */
+    --text-med: 1.5rem;  /* section body text */
+    --text-lg: 1.75rem;    /* lead paragraph, subheadings */
     --text-xl: 2rem;       /* section headings (h2) */
     --text-2xl: 3.5rem;    /* the hero name (h1) */
 }
@@ -115,7 +116,7 @@ img {
 
 
 .container {
-    max-width: 1100px;
+    max-width: 1400px;
     margin-inline: auto;
     padding-inline: 24px; /* keeps content off the screen edges on mobile */
 }
@@ -132,9 +133,9 @@ section {
     transform: translateY(40px) scale(0.98);
     filter: blur(8px);
     transition:
-        opacity 0.9s ease,
-        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-        filter 0.9s ease;
+        opacity 0.2s ease,
+        transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.2s ease;
     transition-delay: var(--d, 0s);
 }
 
@@ -144,8 +145,9 @@ section {
     filter: none;
 }
 
-/* stagger: second card in each row arrives a beat later */
-.projects-grid .project-card:nth-child(even) .reveal { --d: 0.15s; }
+/* stagger: later cards in each row arrive a beat later */
+.projects-grid .project-card:nth-child(3n+2) .reveal { --d: 0.1s; }
+.projects-grid .project-card:nth-child(3n) .reveal { --d: 0.2s; }
 
 /* --------- Links --------- */
 
@@ -326,6 +328,54 @@ header nav a:first-child {
     will-change: transform;
 }
 
+/* Dotted moon. script.js adds .has-dots; without JavaScript the plain crescent above shows instead */
+.moon-dots {
+    display: none;
+}
+
+.moon.has-dots {
+    --moon-shift: 9.5vmin;          /* same offset as the crescent, so the orbit stays centred on it */
+    position: relative;
+    box-shadow: none;
+    filter: none;
+}
+
+.moon.has-dots::before,
+.moon.has-dots .moon-dots {
+    position: absolute;
+    top: calc(50% + var(--moon-shift));
+    left: calc(50% + var(--moon-shift));
+    transform: translate(-50%, -50%);
+}
+
+.moon.has-dots .moon-dots {
+    display: block;
+    width: 118.75%;
+    height: 118.75%;
+}
+
+/* halo: script.js brightens --moon-glow as the moon gets fuller */
+.moon.has-dots::before {
+    content: "";
+    width: 237.5%;
+    height: 237.5%;
+    border-radius: 50%;
+    opacity: var(--moon-glow, 0.5);
+    background: radial-gradient(circle,
+        rgba(246, 241, 213, 0.2) 24%,
+        rgba(246, 241, 213, 0.07) 46%,
+        rgba(246, 241, 213, 0) 68%);
+}
+
+/* little phase icon inside each orbit link */
+.phase-icon {
+    width: 1em;
+    height: 1em;
+    margin-right: 0.5em;
+    vertical-align: -0.12em;
+    transform: rotate(45deg);
+}
+
 .moon-stage {
     position: relative;
     width: 40vmin;
@@ -377,7 +427,7 @@ header nav a:first-child {
     position: absolute;
     top: 0;
     left: 0;
-    --r: 30vmin;
+    --r: 30.75vmin;
 
     transform:
         rotate(var(--a))
@@ -498,6 +548,8 @@ header nav a:first-child {
 
 .about p {
     max-width: 65ch;
+    font-family: var(--font-body);
+    font-size: var(--text-med);
 }
 
 .skills h4 {
@@ -521,7 +573,8 @@ header nav a:first-child {
 
 .skills-list li {
     font-family: var(--font-display);
-    font-size: clamp(0.6rem, 1.8cqi, 0.8rem);
+    font-size: clamp(0.6rem, 1.8cqi, 1rem);
+    font-weight: 500;
     flex: 0 0 auto;
     max-width: 100%;
     white-space: nowrap;
@@ -605,7 +658,7 @@ header nav a:first-child {
 /* --------- Projects --------- */
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
     align-items: stretch;
 }
@@ -679,14 +732,15 @@ header nav a:first-child {
 
 .stack li {
     font-family: var(--font-display);
-    font-size: clamp(0.7rem, 1.8cqi, 1rem);
+    font-size: clamp(0.8rem, 2.2cqi, 1.1rem);
+    font-weight: 500;
     flex: 0 0 auto;
     max-width: 100%;
     white-space: nowrap;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.85em 1.7em;
+    padding: 0.95em 1.9em;
     margin-bottom:5px;
     border-radius: 999px;
 
@@ -904,6 +958,15 @@ footer{
         transform-origin: calc(50% + 13vmin) calc(50% + 13vmin);
     }
 
+    .moon.has-dots {
+        --moon-shift: 13vmin;
+        box-shadow: none;
+    }
+
+    .phase-icon {
+        display: none;                  /* the links are too small for icons on phones */
+    }
+
     .moon-float {
         transform: translateX(-15vmin);
         animation: none;
@@ -974,7 +1037,15 @@ footer{
 
     /* Project cards: full-width text, smaller logos, tighter spacing */
     .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 56px;
+    }
+
+    .projects-grid .project-card:nth-child(n) .reveal { --d: 0s; }
+    .projects-grid .project-card:nth-child(even) .reveal { --d: 0.1s; }
+
+    .desc {
+        font-size: var(--text-sm);
     }
 
     .project-card {

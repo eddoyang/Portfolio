@@ -45,7 +45,9 @@
             <div class="moon-stage">
 
                 <div class="moon-float">
-                    <div class="moon"></div>
+                    <div class="moon">
+                        <canvas class="moon-dots" aria-hidden="true"></canvas>
+                    </div>
                 </div>
 
                 <div class="hero-fade">
@@ -63,14 +65,14 @@
 
                     <nav class="orbit-nav" aria-label="Moon navigation">
                         <ul>
-                            <li><a href="#about">Me</a></li>
-                            <li><a href="#projects">Projects</a></li>
-                            <li><a href="#contact">Contact</a></li>
-                            <li><a href="https://github.com/eddoyang" target="_blank" rel="noopener noreferrer">GitHub</a>
+                            <li><a href="#about" data-phase="0.19">Me</a></li>
+                            <li><a href="#projects" data-phase="0.27">Projects</a></li>
+                            <li><a href="#contact" data-phase="0.37">Contact</a></li>
+                            <li><a href="https://github.com/eddoyang" data-phase="0.5" target="_blank" rel="noopener noreferrer">GitHub</a>
                             </li>
-                            <li><a href="https://www.linkedin.com/in/eddie-yang-b092a5361/" target="_blank"
+                            <li><a href="https://www.linkedin.com/in/eddie-yang-b092a5361/" data-phase="0.63" target="_blank"
                                     rel="noopener noreferrer">LinkedIn</a></li>
-                            <li><a href="images/resume.png" class="resume-link">Resume</a></li>                        </ul>
+                            <li><a href="images/resume.png" class="resume-link" data-phase="0.75">Resume</a></li>                        </ul>
                     </nav>
                 </div>
 
@@ -124,65 +126,63 @@
                 </div>
 
                 <div class="reveal">
-                    <h3 class="sub-head">Technical Skills</h3>
-
                     <div class="skills">
-                        <h4>Languages</h4>
+                        <h4>Deep Learning</h4>
+                        <ul class="skills-list">
+                            <li>PyTorch</li>
+                            <li>Hugging Face</li>
+                            <li>CUDA</li>
+                            <li>Transformers</li>
+                            <li>CNNs (ResNet, DenseNet)</li>
+                            <li>encoder–decoder models</li>
+                            <li>transfer learning</li>
+                        </ul>
+
+                        <h4>Modeling</h4>
+                        <ul class="skills-list">
+                            <li>sequence-to-sequence models</li>
+                            <li>attention</li>
+                            <li>probabilistic classifiers</li>
+                            <li>tokenization</li>
+                            <li>data augmentation</li>
+                            <li>regularization</li>
+                        </ul>
+
+                        <h4>Evaluation</h4>
+                        <ul class="skills-list">
+                            <li>ablation studies</li>
+                            <li>multi-seed evaluation</li>
+                            <li>held-out testing</li>
+                            <li>zero-shot evaluation</li>
+                            <li>error analysis</li>
+                            <li>LLM-as-judge</li>
+                        </ul>
+
+                        <h4>LLMs &amp; Retrieval</h4>
+                        <ul class="skills-list">
+                            <li>RAG</li>
+                            <li>embeddings</li>
+                            <li>vector search</li>
+                            <li>multi-agent systems</li>
+                            <li>LangGraph</li>
+                            <li>Claude API</li>
+                            <li>OpenAI API</li>
+                            <li>Gemini API</li>
+                        </ul>
+
+                        <h4>Languages &amp; Tools</h4>
                         <ul class="skills-list">
                             <li>Python</li>
                             <li>SQL</li>
                             <li>Java</li>
-                            <li>JavaScript</li>
-                            <li>TypeScript</li>
-                            <li>HTML/CSS</li>
                             <li>C/C++</li>
-                        </ul>
-
-                        <h4>Frameworks</h4>
-                        <ul class="skills-list">
-                            <li>PyTorch</li>
-                            <li>LangGraph</li>
-                            <li>FastAPI</li>
-                            <li>Spring Boot</li>
-                            <li>React</li>
-                            <li>Streamlit</li>
-                        </ul>
-
-                        <h4>Libraries</h4>
-                        <ul class="skills-list">
                             <li>scikit-learn</li>
-                            <li>torchvision</li>
                             <li>NumPy</li>
                             <li>pandas</li>
-                            <li>Matplotlib</li>
-                            <li>Docling</li>
-                            <li>psycopg</li>
-                            <li>Alembic</li>
-                            <li>pytest</li>
-                            <li>JUnit</li>
-                        </ul>
-
-                        <h4>Databases</h4>
-                        <ul class="skills-list">
-                            <li>PostgreSQL</li>
-                            <li>pgvector</li>
-                            <li>MySQL</li>
-                            <li>Supabase</li>
-                        </ul>
-
-                        <h4>Tools &amp; APIs</h4>
-                        <ul class="skills-list">
-                            <li>Git</li>
-                            <li>CUDA</li>
-                            <li>Google Colab</li>
+                            <li>PostgreSQL/pgvector</li>
                             <li>Docker</li>
+                            <li>Git</li>
                             <li>Linux</li>
-                            <li>Maven</li>
-                            <li>REST APIs</li>
-                            <li>Claude API</li>
-                            <li>OpenAI API</li>
-                            <li>Gemini API</li>
-                            <li>Railway</li>
                         </ul>
                     </div>
                 </div>
@@ -423,65 +423,6 @@
                                     <li>Supabase</li>
                                     <li>Gemini API</li>
                                     <li>Google Map Tiles API</li>
-                                </ul>
-                            </section>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="reveal">
-
-                            <img src="images/PortfolioLogo.png" alt="Portfolio Logo">
-                            <h3>Digital Portfolio</h3>
-                            <p class="subtitle">Portfolio built from scratch</p>
-                            <p>
-                                <a href="https://github.com/eddoyang/Portfolio" target="_blank"
-                                    rel="noopener noreferrer">GitHub</a>
-                            </p>
-                            <div class="desc">
-                                <p style="margin-bottom: 5px;">
-                                    This site: a responsive personal portfolio built from scratch in HTML, CSS and JavaScript, with
-                                    no frameworks.
-                                </p>
-                                <ul class="desc-list">
-                                    <li><strong>Animated hero:</strong> a CSS-only moon with radial orbit navigation.</li>
-                                    <li><strong>Scroll reveals:</strong> driven by IntersectionObserver.</li>
-                                    <li><strong>Accessibility:</strong> full keyboard navigation and reduced-motion support.</li>
-                                    <li><strong>Deployment:</strong> hosted on GitHub Pages.</li>
-                                </ul>
-                            </div>
-                            <section class="stack">
-                                <ul class="stack-list">
-                                    <li>HTML</li>
-                                    <li>JavaScript</li>
-                                    <li>CSS</li>
-                                    <li>GitHub Pages</li>
-                                </ul>
-                            </section>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="reveal">
-                            <img src="images/eddo.jpg" alt="Mini Eddo Logo">
-                            <h3>Folder Sorter</h3>
-                            <p class="subtitle">Academic Project</p>
-                            <div class="desc">
-                                <p style="margin-bottom: 5px;">
-                                    A hierarchical file management system that creates and sorts nested folder/file relationships.
-                                </p>
-                                <ul class="desc-list">
-                                    <li><strong>Persistence:</strong> JSON-based saving and loading.</li>
-                                    <li><strong>Interface:</strong> a GUI built with Java Swing.</li>
-                                    <li><strong>Testing:</strong> JUnit tests to keep the code stable.</li>
-                                </ul>
-                            </div>
-
-                            <section class="stack">
-                                <ul class="stack-list">
-                                    <li>Java</li>
-                                    <li>Java Swing</li>
-                                    <li>JUnit</li>
                                 </ul>
                             </section>
                         </div>
