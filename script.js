@@ -46,7 +46,7 @@ const observer = new IntersectionObserver((entries) => {
         entry.target.classList.toggle('is-visible', entry.isIntersecting);
     });
 }, {
-    threshold: 0.15,
+    threshold: 0,   // trigger on the top edge so cards in a row start together, whatever their height
     rootMargin: "200px 0px -100px 0px"
 });
 
