@@ -700,10 +700,14 @@ header nav a:first-child {
 
 /* A demo video in place of the thumbnail */
 .card-video {
+    --ratio: 16 / 9;    /* a video with another shape sets its own in index.html */
+    --height: 180px;
     position: relative;
     display: flex;
     align-items: center;
-    height: 180px;
+    width: min(100%, calc(var(--height) * var(--ratio)));   /* keeps the button on the video */
+    height: var(--height);
+    margin-inline: auto;
     margin-bottom: 20px;
 }
 
@@ -712,7 +716,7 @@ header nav a:first-child {
     width: 100%;
     height: auto;
     max-height: 100%;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: var(--ratio);
     object-fit: contain;
     border-radius: 8px;
 }
@@ -1294,7 +1298,7 @@ footer{
     }
 
     .card-video {
-        height: 120px;
+        --height: 120px;
         margin-bottom: 8px;
     }
 
