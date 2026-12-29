@@ -100,6 +100,41 @@ document.querySelectorAll("[data-dialog]").forEach((button) => {
     });
 });
 
+// closing a popup stops its video, however it was closed
+document.querySelectorAll(".project-dialog video").forEach((video) => {
+    video.closest("dialog").addEventListener("close", () => video.pause());
+});
+
+/* --------- Card preview videos --------- */
+const AUTOPLAY_PREVIEWS = false;   // true = start by itself when scrolled into view (never for reduced motion)
+
+// Once playing, it pauses off screen and picks up again when scrolled back
+document.querySelectorAll(".card-video").forEach((card) => {
+    const video = card.querySelector("video");
+    const toggle = card.querySelector(".video-toggle");
+    const name = card.closest(".project-card").querySelector("h3").textContent;
+    let wanted = AUTOPLAY_PREVIEWS && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const play = () => video.play().catch(() => {});   // some browsers block autoplay; the button still works
+
+    const update = () => {
+        toggle.classList.toggle("is-playing", !video.paused);
+        toggle.setAttribute("aria-label", (video.paused ? "Play " : "Pause ") + name + " preview");
+    };
+    video.addEventListener("play", update);
+    video.addEventListener("pause", update);
+
+    toggle.addEventListener("click", () => {
+        wanted = video.paused;
+        if (wanted) play(); else video.pause();
+    });
+
+    new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting && wanted) play();
+        else video.pause();
+    }, { threshold: 0.25 }).observe(card);
+});
+
 /* --------- Dotted moon with phases --------- */
 const moon = document.querySelector(".moon");
 const moonCanvas = document.querySelector(".moon-dots");

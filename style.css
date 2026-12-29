@@ -698,6 +698,58 @@ header nav a:first-child {
     margin-bottom: 20px;
 }
 
+/* A demo video in place of the thumbnail */
+.card-video {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 180px;
+    margin-bottom: 20px;
+}
+
+.card-video video {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.video-toggle {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.video-toggle::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    background: rgba(15, 32, 39, 0.75);
+}
+
+/* play triangle, swapped for pause bars while playing */
+.video-toggle::after {
+    content: "";
+    position: absolute;
+    inset: 16px;
+    background: var(--white);
+    clip-path: polygon(20% 5%, 95% 50%, 20% 95%);
+}
+
+.video-toggle.is-playing::after {
+    clip-path: polygon(10% 5%, 40% 5%, 40% 95%, 10% 95%, 10% 5%, 60% 5%, 90% 5%, 90% 95%, 60% 95%, 60% 5%);
+}
+
 .img-placeholder {
     width: 100%;
     height: 180px;
@@ -920,6 +972,15 @@ header nav a:first-child {
     max-height: 520px;
     margin-inline: auto;
 }
+
+.project-video video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.project-body .project-video { margin: 12px 0 24px; }
 
 .project-body figcaption {
     margin-top: 10px;
@@ -1228,6 +1289,11 @@ footer{
     }
 
     .project-card img {
+        height: 120px;
+        margin-bottom: 8px;
+    }
+
+    .card-video {
         height: 120px;
         margin-bottom: 8px;
     }

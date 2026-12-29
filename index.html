@@ -156,6 +156,7 @@
                             <li>Claude API</li>
                             <li>OpenAI API</li>
                             <li>Gemini API</li>
+                            <li>Ollama</li>
                             <li>LangGraph</li>
                             <li>multi-agent systems</li>
                             <li>RAG</li>
@@ -232,6 +233,29 @@
                         </div>
                     </article>
 
+                    <article class="project-card">
+                        <div class="reveal">
+                            <div class="card-video">
+                                <video src="images/zoned-preview.mp4" poster="images/zoned-poster.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Zoned demo: a question about an employee handbook gets an answer with its source page highlighted"></video>
+                                <button type="button" class="video-toggle" aria-label="Play Zoned preview"></button>
+                            </div>
+                            <h3>Zoned</h3>
+                            <p class="subtitle">Citation-Grounded Document Q&amp;A · 07/2026 – 12/2026</p>
+                            <p class="desc">A RAG app that answers questions only from your PDFs, shows the page each answer came from, and says so when the answer isn't there.</p>
+                            <p class="desc card-result"><strong>22/23 answered correctly</strong> on seven new PDFs, with models running entirely on a laptop.</p>
+                            <ul class="stack stack-list">
+                                <li>Python</li>
+                                <li>PostgreSQL</li>
+                                <li>pgvector</li>
+                                <li>Ollama</li>
+                            </ul>
+                            <div class="card-actions">
+                                <button type="button" class="details-btn" data-dialog="zoned-dialog" aria-haspopup="dialog" aria-label="Details about Zoned">Details</button>
+                                <a href="https://github.com/eddoyang/zoned-chatbot" target="_blank" rel="noopener noreferrer">GitHub</a>
+                            </div>
+                        </div>
+                    </article>
+
 
                     <article class="project-card">
                         <div class="reveal">
@@ -271,26 +295,6 @@
                                 <button type="button" class="details-btn" data-dialog="momentum-dialog" aria-haspopup="dialog" aria-label="Details about Momentum">Details</button>
                                 <a href="https://momentum-production-dc31.up.railway.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
                                 <a href="https://github.com/eddoyang/Momentum" target="_blank" rel="noopener noreferrer">GitHub</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="reveal">
-                            <img src="images/eddo.jpg" alt="Mini Eddo Logo">
-                            <h3>Zoned</h3>
-                            <p class="subtitle">Citation-Grounded Document Q&amp;A · 07/2026 – Present</p>
-                            <p class="desc">A RAG pipeline that answers only from its source documents, and cites the document and page every time.</p>
-                            <p class="desc card-result"><strong>10/10 correct refusals</strong> when the answer isn't in the documents.</p>
-                            <ul class="stack stack-list">
-                                <li>Python</li>
-                                <li>PostgreSQL</li>
-                                <li>pgvector</li>
-                                <li>Claude API</li>
-                            </ul>
-                            <div class="card-actions">
-                                <button type="button" class="details-btn" data-dialog="zoned-dialog" aria-haspopup="dialog" aria-label="Details about Zoned">Details</button>
-                                <a href="https://github.com/eddoyang/zoned-chatbot" target="_blank" rel="noopener noreferrer">GitHub</a>
                             </div>
                         </div>
                     </article>
@@ -532,36 +536,46 @@
             <button type="button" class="resume-close" aria-label="Close">&times;</button>
         </div>
         <div class="project-body">
-            <p class="subtitle">Citation-Grounded Document Q&amp;A · 07/2026 – Present</p>
+            <p class="subtitle">Citation-Grounded Document Q&amp;A · 07/2026 – 12/2026</p>
             <p class="project-links">
                 <a href="https://github.com/eddoyang/zoned-chatbot" target="_blank" rel="noopener noreferrer">GitHub</a>
             </p>
+            <figure class="project-video">
+                <video src="images/zoned-demo.mp4" poster="images/zoned-poster.webp" width="1920" height="1080" controls playsinline preload="none" aria-label="Zoned demo video"></video>
+                <figcaption>A 39-second demo, with sound. Waiting times are shortened.</figcaption>
+            </figure>
             <ul class="project-stats">
-                <li><strong>10/10</strong> correct refusals</li>
-                <li><strong>23/23</strong> found the right document</li>
-                <li><strong>19/23</strong> ranked it first</li>
+                <li><strong>22/23</strong> answered correctly</li>
+                <li><strong>9/10</strong> unanswerable questions declined</li>
+                <li><strong>0</strong> wrong citations left unflagged</li>
             </ul>
             <h4>Overview</h4>
-            <p>Language models tend to guess rather than say "I don't know." Zoned is built to do the opposite: it answers from the documents it's given, and explicitly refuses when they don't contain the answer.</p>
+            <p>Language models tend to guess rather than say "I don't know." Zoned is built to do the opposite: it answers only from the PDFs you give it, and says so when they don't contain the answer. Everything runs on your own computer by default, and you can switch to Claude for faster answers.</p>
             <h4>How it works</h4>
             <ul class="desc-list">
-                <li><strong>Pipeline:</strong> ingests PDFs with Docling, embeds them via the OpenAI API, and generates answers with Claude.</li>
-                <li><strong>One database:</strong> a single PostgreSQL + pgvector schema holds documents, chunks and 1536-dim embeddings.</li>
-                <li><strong>Raw SQL retrieval:</strong> no framework or ORM, just psycopg 3 with an HNSW cosine index, a generated tsvector column and Alembic migrations.</li>
+                <li><strong>Hybrid search in raw SQL:</strong> one PostgreSQL + pgvector database handles both vector and full-text search, with no framework or ORM. A local cross-encoder then reranks the results.</li>
+                <li><strong>Citations that can't be made up:</strong> each quote only counts if code finds it in the stored text. Selecting a source opens its page with the passage highlighted.</li>
+                <li><strong>Every claim checked:</strong> a second pass judges whether the source supports each claim, and marks anything unsupported as not verified.</li>
+                <li><strong>Follow-ups and charts:</strong> questions like "what about 2025?" are rewritten in full before searching, and charts are described so they can be searched too.</li>
             </ul>
+            <h4>Test results</h4>
+            <p>I ran each version once on 33 new questions about seven PDFs (799 pages), with its code frozen first. Claude graded the answers.</p>
+            <table class="results-table"><thead><tr><th scope="col">Metric</th><th scope="col">Local (Qwen)</th><th scope="col">Claude + OpenAI</th></tr></thead><tbody><tr><th scope="row">Answered correctly</th><td>22/23</td><td>22/23</td></tr><tr><th scope="row">Unanswerable questions declined</th><td>9/10</td><td>10/10</td></tr><tr><th scope="row">Wrong citations not flagged</th><td>0</td><td>0</td></tr></tbody></table>
             <h4>Key findings</h4>
             <ul class="desc-list">
-                <li>Tested on 33 questions, 23 answerable and 10 not. Every ranking miss came from a pair of nearly identical documents.</li>
-                <li>Next up: hybrid search and reranking, to tell those look-alikes apart.</li>
+                <li>A 9B model on a laptop matched Claude on correct answers. The trade-off is speed: a typical answer takes about 45 seconds after search, against 3 with Claude.</li>
+                <li>Reading charts mattered: on 11 chart questions, correct answers went from 2 to 10.</li>
+                <li>Questions that need two separate facts can still fail, because one search may not find both.</li>
             </ul>
             <h4>Built with</h4>
             <ul class="stack stack-list">
                 <li>Python</li>
                 <li>PostgreSQL</li>
                 <li>pgvector</li>
+                <li>Ollama</li>
                 <li>Claude API</li>
+                <li>FastAPI</li>
                 <li>Docling</li>
-                <li>OpenAI API</li>
                 <li>Docker</li>
             </ul>
         </div>
